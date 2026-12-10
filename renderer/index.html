@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru" data-mode="dark" data-glass="frosted">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glass Notes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="bg" aria-hidden="true"></div>
+  <canvas id="lens" aria-hidden="true"></canvas>
+
+  <div id="app">
+    <header id="topbar" data-glass class="panel">
+      <button id="toggle-left" class="icon-btn" type="button" data-icon="sidebar-left" title="Левая панель (Ctrl+\)" aria-label="Показать или скрыть левую панель" aria-pressed="true"></button>
+      <button id="btn-quick" class="btn ghost small" type="button" data-icon="search" title="Быстрое открытие (Ctrl+P)"><span>Открыть…</span><kbd>Ctrl+P</kbd></button>
+      <div id="top-title" class="top-title" aria-live="polite"></div>
+      <div id="mode-switch" class="seg" role="group" aria-label="Режим заметки" hidden>
+        <button type="button" data-mode="edit" data-icon="edit" title="Редактор" aria-label="Редактор" aria-pressed="true"></button>
+        <button type="button" data-mode="split" data-icon="columns" title="Редактор и просмотр" aria-label="Редактор и просмотр" aria-pressed="false"></button>
+        <button type="button" data-mode="preview" data-icon="eye" title="Просмотр" aria-label="Просмотр" aria-pressed="false"></button>
+      </div>
+      <button id="btn-new" class="icon-btn" type="button" data-icon="file-plus" title="Новая заметка (Ctrl+N)" aria-label="Новая заметка"></button>
+      <button id="btn-graph" class="icon-btn" type="button" data-icon="graph" title="Граф связей (Ctrl+G)" aria-label="Граф связей"></button>
+      <button id="btn-settings" class="icon-btn" type="button" data-icon="settings" title="Настройки (Ctrl+,)" aria-label="Настройки"></button>
+      <button id="btn-about" class="icon-btn" type="button" data-icon="info" title="О программе" aria-label="О программе"></button>
+      <button id="toggle-right" class="icon-btn" type="button" data-icon="sidebar-right" title="Правая панель (Ctrl+Alt+\)" aria-label="Показать или скрыть правую панель" aria-pressed="true"></button>
+    </header>
+
+    <aside id="left" class="panel side" data-glass aria-label="Навигация">
+      <div class="side-tabs" role="tablist" aria-label="Разделы слева">
+        <button type="button" role="tab" data-ltab="files" data-icon="folder" aria-selected="true"><span>Файлы</span></button>
+        <button type="button" role="tab" data-ltab="search" data-icon="search" aria-selected="false" tabindex="-1"><span>Поиск</span></button>
+        <button type="button" role="tab" data-ltab="tags" data-icon="tag" aria-selected="false" tabindex="-1"><span>Теги</span></button>
+      </div>
+      <div class="side-body">
+        <div id="tab-files" class="tab-page" role="tabpanel"></div>
+        <div id="tab-search" class="tab-page" role="tabpanel" hidden></div>
+        <div id="tab-tags" class="tab-page" role="tabpanel" hidden></div>
+      </div>
+      <div class="side-foot">
+        <button id="btn-folder" class="btn ghost small" type="button" data-icon="folder"><span>Сменить папку</span></button>
+      </div>
+    </aside>
+    <div id="resize-left" class="resizer" role="separator" aria-orientation="vertical" aria-label="Ширина левой панели" tabindex="0"></div>
+
+    <main id="center" class="panel" data-glass>
+      <div id="tabs" class="tabs" role="tablist" aria-label="Открытые заметки"></div>
+      <div id="editor-area" class="editor-area">
+        <div id="editor-empty" class="editor-empty"></div>
+        <div id="pane-host" class="pane-host"></div>
+        <div id="py-dock" class="py-dock" hidden></div>
+      </div>
+      <footer id="status" class="status">
+        <span id="status-root" class="status-root"></span>
+        <span class="spacer"></span>
+        <span id="status-pos"></span>
+        <button id="status-zoom" class="status-btn" type="button" title="Масштаб интерфейса. Клик — сбросить на 100 %">100 %</button>
+      </footer>
+    </main>
+
+    <div id="resize-right" class="resizer" role="separator" aria-orientation="vertical" aria-label="Ширина правой панели" tabindex="0"></div>
+    <aside id="right" class="panel side" data-glass aria-label="Связи и граф">
+      <div class="side-tabs" role="tablist" aria-label="Разделы справа">
+        <button type="button" role="tab" data-rtab="links" data-icon="link" aria-selected="true"><span>Связи</span></button>
+        <button type="button" role="tab" data-rtab="graph" data-icon="graph" aria-selected="false" tabindex="-1"><span>Граф</span></button>
+      </div>
+      <div class="side-body">
+        <div id="tab-links" class="tab-page scroll" role="tabpanel"></div>
+        <div id="tab-graph" class="tab-page" role="tabpanel" hidden></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="overlay-root"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="../core.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/force.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/lens.js"></script>
+  <script src="js/python.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/links.js"></script>
+  <script src="js/explorer.js"></script>
+  <script src="js/panels.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

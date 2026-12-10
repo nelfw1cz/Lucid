@@ -1,0 +1,36 @@
+{
+  "id": "light",
+  "name": "Светлая",
+  "mode": "light",
+  "glass": "frosted",
+  "author": "Glass Notes",
+  "defaults": {
+    "panelOpacity": 0.78,
+    "blur": 18
+  },
+  "vars": {
+    "--bg": "#eceff6",
+    "--bg-2": "#f6f7fb",
+    "--panel-rgb": "255 255 255",
+    "--text": "#1c2130",
+    "--text-muted": "#5b6378",
+    "--accent": "#3b5bdb",
+    "--accent-text": "#ffffff",
+    "--border": "rgba(20,30,60,0.12)",
+    "--link": "#2f4fd0",
+    "--link-missing": "#bf5208",
+    "--tag": "#0b7f59",
+    "--code-bg": "rgba(20,30,60,0.06)",
+    "--hover": "rgba(20,30,60,0.06)",
+    "--selection": "rgba(59,91,219,0.22)",
+    "--danger": "#d6336c",
+    "--blob-1": "#cfdcff",
+    "--blob-2": "#ecd9ff",
+    "--blob-3": "#d2f0e6",
+    "--graph-node": "#3b5bdb",
+    "--graph-edge": "rgba(20,30,60,0.22)",
+    "--shadow": "rgba(30,40,80,0.18)",
+    "--glass-hi": "rgba(255,255,255,0.75)",
+    "--ok": "#17915f"
+  }
+}

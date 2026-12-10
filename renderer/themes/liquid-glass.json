@@ -1,0 +1,36 @@
+{
+  "id": "liquid-glass",
+  "name": "Liquid glass",
+  "mode": "dark",
+  "glass": "liquid",
+  "author": "Glass Notes",
+  "defaults": {
+    "panelOpacity": 0.3,
+    "blur": 28
+  },
+  "vars": {
+    "--bg": "#080b18",
+    "--bg-2": "#0d1228",
+    "--panel-rgb": "16 22 46",
+    "--text": "#eef1ff",
+    "--text-muted": "#a8b2d4",
+    "--accent": "#8ab4ff",
+    "--accent-text": "#07102a",
+    "--border": "rgba(255,255,255,0.16)",
+    "--link": "#a9c6ff",
+    "--link-missing": "#ffb774",
+    "--tag": "#86f0c8",
+    "--code-bg": "rgba(255,255,255,0.08)",
+    "--hover": "rgba(255,255,255,0.09)",
+    "--selection": "rgba(138,180,255,0.34)",
+    "--danger": "#ff7a8a",
+    "--blob-1": "#3350ff",
+    "--blob-2": "#b042ff",
+    "--blob-3": "#00c9c0",
+    "--graph-node": "#8ab4ff",
+    "--graph-edge": "rgba(255,255,255,0.24)",
+    "--shadow": "rgba(0,0,10,0.5)",
+    "--glass-hi": "rgba(255,255,255,0.22)",
+    "--ok": "#6ff0b4"
+  }
+}
